@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEADSTOCK SAINTS™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Pirata+One&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0a0a0b;
+    --grey-dark:#18232b;
+    --paper:#f7f4fa;
+    --silver:#5f788c;
+    --blood:#4e6373;
+    --blood-bright:#6a8494;
+    --acid:#5f788c;
+  }
+  *{margin:0; padding:0; box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--paper);
+    font-family:'Space Grotesk', sans-serif;
+    overflow-x:hidden;
+    cursor:default;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+  ::selection{background:var(--acid); color:var(--black);}
+
+  /* grain overlay */
+  body::before{
+    content:'';
+    position:fixed; inset:0; z-index:999; pointer-events:none;
+    opacity:0.06; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1,h2,h3{font-family:'Archivo Black', sans-serif; text-transform:uppercase; line-height:0.95; letter-spacing:-0.01em;}
+  .gothic{font-family:'Pirata One', serif; text-transform:none; letter-spacing:0;}
+  a{color:inherit; text-decoration:none;}
+  img{display:block; width:100%; height:100%; object-fit:cover;}
+
+  .stamp{font-family:'Space Grotesk', sans-serif; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.2em; color:var(--acid);}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 5vw;
+    background:rgba(12,12,13,0.75);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(95,120,140,0.15);
+  }
+  .logo{font-family:'Pirata One', serif; font-size:1.9rem; letter-spacing:0.02em; color:var(--paper); display:flex; align-items:center; gap:8px;}
+  .logo::before{content:'✝'; color:var(--blood-bright); font-size:1.3rem;}
+  .nav-links{display:flex; gap:2.2rem; align-items:center;}
+  .nav-links a{
+    font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.16em;
+    position:relative; color:var(--silver); transition:color .25s ease;
+  }
+  .nav-links a:hover{color:var(--acid);}
+  .nav-links a::after{content:''; position:absolute; left:0; bottom:-5px; width:0; height:2px; background:var(--acid); transition:width .3s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cart{
+    background:var(--paper); color:var(--black); padding:9px 18px; font-size:0.7rem; font-weight:700;
+    text-transform:uppercase; letter-spacing:0.12em; clip-path:polygon(0 0,100% 0,96% 100%,4% 100%);
+    transition:transform .25s ease, background .25s ease;
+  }
+  .nav-cart:hover{background:var(--acid); transform:skewX(-4deg);}
+  @media(max-width:860px){.nav-links{display:none;}}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee-wrap{
+    background:var(--blood); border-top:2px solid var(--black); border-bottom:2px solid var(--black);
+    overflow:hidden; white-space:nowrap; padding:11px 0; position:relative; z-index:50;
+  }
+  .marquee-track{display:inline-block; animation:scrollMarquee 22s linear infinite;}
+  .marquee-track span{
+    font-family:'Archivo Black', sans-serif; font-size:0.95rem; text-transform:uppercase;
+    letter-spacing:0.08em; padding:0 2rem; color:var(--paper);
+  }
+  .marquee-track span::after{content:'✝'; margin-left:2rem; color:var(--black);}
+  @keyframes scrollMarquee{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+    padding:130px 5vw 60px; overflow:hidden;
+  }
+  .hero-bg-grid{
+    position:absolute; inset:0; z-index:0; opacity:0.5;
+    background-image:linear-gradient(rgba(95,120,140,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(95,120,140,0.06) 1px, transparent 1px);
+    background-size:44px 44px;
+  }
+  .hero-glow{position:absolute; width:520px; height:520px; border-radius:50%; background:radial-gradient(circle, rgba(95,120,140,0.22), transparent 70%); top:-10%; right:-8%; z-index:0; animation:pulseGlow 6s ease-in-out infinite;}
+  @keyframes pulseGlow{0%,100%{opacity:0.7; transform:scale(1);} 50%{opacity:1; transform:scale(1.12);}}
+  .hero-inner{position:relative; z-index:2; display:grid; grid-template-columns:1.2fr 0.8fr; gap:4vw; align-items:center;}
+  .hero-title{font-size:clamp(3rem, 8.4vw, 7.2rem); color:var(--paper);}
+  .hero-title .line{display:block; overflow:hidden;}
+  .hero-title .line span{display:inline-block; animation:slideUp 0.9s cubic-bezier(.2,.8,.2,1) both;}
+  .hero-title .line:nth-child(2) span{animation-delay:0.12s; color:var(--blood-bright); -webkit-text-stroke:2px var(--blood-bright); color:transparent;}
+  .hero-title .line:nth-child(3) span{animation-delay:0.24s;}
+  @keyframes slideUp{from{transform:translateY(110%);} to{transform:translateY(0);}}
+  .hero-sub{margin-top:1.6rem; max-width:420px; font-size:0.95rem; line-height:1.7; color:var(--silver);}
+  .hero-actions{display:flex; gap:1rem; margin-top:2.2rem; flex-wrap:wrap;}
+  .btn{
+    padding:15px 30px; font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.15em;
+    border:none; transition:transform .3s cubic-bezier(.2,.8,.2,1), background .3s ease, color .3s ease;
+  }
+  .btn-fill{background:var(--paper); color:var(--black); clip-path:polygon(0 0,100% 0,94% 100%,6% 100%);}
+  .btn-fill:hover{background:var(--acid); transform:skewX(-5deg) translateY(-2px);}
+  .btn-line{border:1.5px solid var(--silver); color:var(--paper); background:transparent;}
+  .btn-line:hover{border-color:var(--acid); color:var(--acid); transform:translateY(-2px);}
+
+  .hero-image{
+    position:relative; aspect-ratio:3/4; overflow:hidden;
+    filter:grayscale(0.35) contrast(1.15);
+    clip-path:polygon(6% 0, 100% 3%, 96% 100%, 0 96%);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.7);
+  }
+  .hero-image img{transform:scale(1.05); transition:transform 1s cubic-bezier(.2,.8,.2,1);}
+  .hero-image:hover img{transform:scale(1.14) rotate(-1deg);}
+  .tape{
+    position:absolute; width:120px; height:34px; background:rgba(234,227,211,0.85);
+    box-shadow:0 4px 10px rgba(0,0,0,0.4); z-index:3;
+  }
+  .tape-1{top:-10px; left:20px; transform:rotate(-8deg);}
+  .badge-spin{
+    position:absolute; bottom:-30px; right:-30px; width:120px; height:120px; z-index:3;
+    background:var(--acid); border-radius:50%; display:flex; align-items:center; justify-content:center;
+    animation:spin 9s linear infinite;
+  }
+  @keyframes spin{ to{transform:rotate(360deg);} }
+  .badge-spin svg{width:100%; height:100%;}
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:min(8vw,100px) 5vw; position:relative;}
+  .section-inner{max-width:1280px; margin:0 auto;}
+  .tag-row{display:flex; align-items:center; gap:14px; margin-bottom:1rem;}
+  .tag-row .rule{flex:1; height:1px; background:rgba(95,120,140,0.25);}
+  .reveal{opacity:0; transform:translateY(40px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- DROP GRID ---------- */
+  .drop-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:2.6rem; flex-wrap:wrap; gap:1rem;}
+  .drop-head h2{font-size:clamp(2.2rem,5vw,3.6rem); color:var(--paper);}
+  .drop-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1.4rem;}
+  .product{position:relative; transition:transform .4s cubic-bezier(.2,.8,.2,1);}
+  .product:nth-child(2n){transform:translateY(24px);}
+  .product:hover{transform:translateY(-6px);}
+  .product:nth-child(2n):hover{transform:translateY(18px);}
+  .product-img{
+    position:relative; aspect-ratio:4/5; overflow:hidden; background:var(--grey-dark);
+    filter:grayscale(0.4) contrast(1.1);
+  }
+  .product-img img{transition:transform .6s cubic-bezier(.2,.8,.2,1), filter .6s ease;}
+  .product:hover .product-img img{transform:scale(1.1); filter:grayscale(0) contrast(1.05) saturate(1.1);}
+  .product-sticker{
+    position:absolute; top:10px; left:10px; background:var(--blood); color:var(--paper);
+    font-size:0.62rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em;
+    padding:5px 10px; transform:rotate(-4deg); z-index:2;
+  }
+  .product-info{padding:0.9rem 0.2rem 0;}
+  .product-info h3{font-size:1rem; color:var(--paper); font-weight:900; letter-spacing:0;}
+  .product-info .price{font-family:'Space Grotesk',sans-serif; color:var(--acid); font-size:0.85rem; font-weight:700; margin-top:4px;}
+
+  /* ---------- MANIFESTO ---------- */
+  .manifesto{background:var(--paper); color:var(--black); overflow:hidden;}
+  .manifesto-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:5vw; align-items:center;}
+  .manifesto-media{position:relative; aspect-ratio:1/1; overflow:hidden; filter:grayscale(0.5) contrast(1.15);}
+  .manifesto-media img{transform:scale(1.05);}
+  .manifesto-text .stamp{color:var(--blood);}
+  .manifesto-text h2{font-size:clamp(2.2rem,4.4vw,3.6rem); color:var(--black); margin:0.7rem 0 1.4rem;}
+  .manifesto-text p{font-size:1rem; line-height:1.8; color:#3a3a3a; max-width:520px; margin-bottom:1rem;}
+  .manifesto-quote{font-family:'Pirata One', serif; font-size:1.7rem; color:var(--blood); margin:1.6rem 0; line-height:1.3;}
+
+  /* ---------- LOOKBOOK ---------- */
+  .lookbook{background:var(--black);}
+  .look-grid{display:grid; grid-template-columns:repeat(6,1fr); grid-auto-rows:130px; gap:0.9rem;}
+  .l-item{position:relative; overflow:hidden; filter:grayscale(0.45) contrast(1.15);}
+  .l-item img{transition:transform .7s cubic-bezier(.2,.8,.2,1);}
+  .l-item:hover img{transform:scale(1.12) rotate(1deg);}
+  .l1{grid-column:span 3; grid-row:span 2;}
+  .l2{grid-column:span 3; grid-row:span 2;}
+  .l3{grid-column:span 2; grid-row:span 2;}
+  .l4{grid-column:span 2; grid-row:span 2;}
+  .l5{grid-column:span 2; grid-row:span 2;}
+
+  /* ---------- NEWSLETTER ---------- */
+  .join{
+    background:var(--blood); position:relative; overflow:hidden; text-align:center;
+    padding-top:min(10vw,120px); padding-bottom:min(10vw,120px);
+  }
+  .join h2{font-size:clamp(2.4rem,7vw,5.4rem); color:var(--paper); margin-bottom:1.2rem;}
+  .join p{color:rgba(234,227,211,0.85); max-width:460px; margin:0 auto 2rem; font-size:0.95rem;}
+  .join-form{display:flex; justify-content:center; gap:0.8rem; flex-wrap:wrap; max-width:480px; margin:0 auto;}
+  .join-form input{
+    flex:1; min-width:220px; background:transparent; border:1.5px solid rgba(234,227,211,0.5);
+    padding:14px 18px; color:var(--paper); font-family:inherit; font-size:0.85rem; outline:none;
+    transition:border-color .3s ease;
+  }
+  .join-form input::placeholder{color:rgba(234,227,211,0.55);}
+  .join-form input:focus{border-color:var(--acid);}
+  .join-form .btn-fill{clip-path:none; background:var(--black); color:var(--paper);}
+  .join-form .btn-fill:hover{background:var(--acid); color:var(--black);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--black); padding:3rem 5vw 2rem; border-top:1px solid rgba(95,120,140,0.15);}
+  .footer-grid{max-width:1280px; margin:0 auto; display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:3rem;}
+  .footer-grid .logo{margin-bottom:1rem;}
+  .footer-grid p{font-size:0.82rem; color:var(--silver); line-height:1.7; max-width:320px;}
+  .footer-col h4{font-size:0.68rem; text-transform:uppercase; letter-spacing:0.16em; color:var(--acid); margin-bottom:1rem;}
+  .footer-col a{display:block; font-size:0.82rem; color:var(--silver); margin-bottom:0.7rem; transition:color .25s ease;}
+  .footer-col a:hover{color:var(--paper);}
+  .footer-bottom{max-width:1280px; margin:2.6rem auto 0; padding-top:1.6rem; border-top:1px solid rgba(95,120,140,0.1);
+    display:flex; justify-content:space-between; font-size:0.7rem; color:rgba(95,120,140,0.5); flex-wrap:wrap; gap:0.6rem;}
+
+  /* ---------- INTRO ---------- */
+  #intro{position:fixed; inset:0; z-index:1000; overflow:hidden;}
+  #intro .panel{
+    position:absolute; top:0; bottom:0; width:50%; background:var(--black);
+    display:flex; align-items:center; overflow:hidden;
+  }
+  #intro .panel.left{left:0; justify-content:flex-end; animation:panelLeft 1s cubic-bezier(.76,0,.24,1) forwards; animation-delay:1.05s;}
+  #intro .panel.right{right:0; justify-content:flex-start; animation:panelRight 1s cubic-bezier(.76,0,.24,1) forwards; animation-delay:1.05s;}
+  #intro .panel::after{
+    content:''; position:absolute; top:0; bottom:0; width:2px; background:var(--blood-bright);
+  }
+  #intro .panel.left::after{right:0;}
+  #intro .panel.right::after{left:0;}
+  @keyframes panelLeft{ to{transform:translateX(-100%);} }
+  @keyframes panelRight{ to{transform:translateX(100%);} }
+
+  #intro-mark{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    z-index:2; text-align:center; animation:markOut .45s ease forwards; animation-delay:0.95s;
+  }
+  #intro-mark .cross{
+    font-family:'Pirata One', serif; font-size:3.6rem; color:var(--paper); display:block;
+    animation:crossPulse .8s cubic-bezier(.2,.8,.2,1) both;
+  }
+  #intro-mark .word{
+    font-family:'Archivo Black', sans-serif; font-size:0.85rem; letter-spacing:0.32em;
+    color:var(--silver); margin-top:0.7rem; opacity:0; animation:wordIn .5s ease forwards; animation-delay:.3s;
+  }
+  #intro-mark .bar{
+    width:120px; height:2px; background:rgba(95,120,140,0.25); margin:1.1rem auto 0; position:relative; overflow:hidden;
+  }
+  #intro-mark .bar::after{
+    content:''; position:absolute; inset:0; background:var(--blood-bright); transform:scaleX(0); transform-origin:left;
+    animation:barFill 0.85s cubic-bezier(.4,0,.2,1) forwards; animation-delay:.15s;
+  }
+  @keyframes crossPulse{0%{transform:scale(0.4) rotate(-15deg); opacity:0;} 60%{transform:scale(1.15) rotate(3deg); opacity:1;} 100%{transform:scale(1) rotate(0);}}
+  @keyframes wordIn{to{opacity:1;}}
+  @keyframes barFill{to{transform:scaleX(1);}}
+  @keyframes markOut{to{opacity:0; transform:translate(-50%,-50%) scale(0.85);}}
+
+  body.intro-lock{overflow:hidden; height:100vh;}
+  @media (prefers-reduced-motion: reduce){
+    #intro{display:none !important;}
+  }
+
+  @media(max-width:900px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-image{max-width:340px; margin:0 auto;}
+    .drop-grid{grid-template-columns:repeat(2,1fr);}
+    .manifesto-grid{grid-template-columns:1fr;}
+    .look-grid{grid-template-columns:repeat(2,1fr); grid-auto-rows:150px;}
+    .l1,.l2,.l3,.l4,.l5{grid-column:span 1;}
+    .footer-grid{grid-template-columns:1fr; gap:2rem;}
+  }
+</style>
+</head>
+<body class="intro-lock">
+
+<div id="intro">
+  <div class="panel left"></div>
+  <div class="panel right"></div>
+  <div id="intro-mark">
+    <span class="cross">✝</span>
+    <span class="word">Deadstock Saints</span>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<nav id="nav">
+  <a href="#top" class="logo">Deadstock Saints</a>
+  <div class="nav-links">
+    <a href="#drop">Drop</a>
+    <a href="#manifesto">Manifesto</a>
+    <a href="#lookbook">Lookbook</a>
+    <a href="#join">Community</a>
+  </div>
+  <a href="#drop" class="nav-cart">Cart (0)</a>
+</nav>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>FREE SKATE OR DIE</span><span>NO GODS NO MASTERS</span><span>EST. 2003</span><span>HANDMADE FOR THE STREET</span><span>DEADSTOCK SAINTS™</span><span>FREE SKATE OR DIE</span><span>NO GODS NO MASTERS</span><span>EST. 2003</span><span>HANDMADE FOR THE STREET</span><span>DEADSTOCK SAINTS™</span>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div>
+      <h1 class="hero-title">
+        <span class="line"><span>BLESSED</span></span>
+        <span class="line"><span>BY NO</span></span>
+        <span class="line"><span>ONE.</span></span>
+      </h1>
+      <p class="hero-sub">Streetwear forged in silver and grit. Every stitch built for concrete, curbs, and the four a.m. skate sessions nobody else shows up for.</p>
+      <div class="hero-actions">
+        <a href="#drop" class="btn btn-fill">Shop the drop</a>
+        <a href="#manifesto" class="btn btn-line">Our story</a>
+      </div>
+    </div>
+    <div class="hero-image reveal in">
+      <img src="https://images.unsplash.com/photo-1520045892732-304bc3ac5d8e?w=900&auto=format&fit=crop&q=80" alt="Skater in azione">
+      <div class="tape tape-1"></div>
+      <div class="badge-spin">
+        <svg viewBox="0 0 100 100">
+          <defs><path id="circlePath" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"/></defs>
+          <text font-size="8.4" font-family="Space Grotesk" font-weight="700" letter-spacing="1.5" fill="#0a0a0b">
+            <textPath href="#circlePath">DEADSTOCK SAINTS • RIDE OR DIE • DEADSTOCK SAINTS • </textPath>
+          </text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="drop">
+  <div class="section-inner">
+    <div class="drop-head reveal">
+      <div>
+        <span class="stamp">Capsule 004</span>
+        <h2>Latest drop</h2>
+      </div>
+      <a href="#" class="btn btn-line" style="padding:12px 22px;">View all</a>
+    </div>
+    <div class="drop-grid">
+      <div class="product reveal">
+        <div class="product-img">
+          <span class="product-sticker">Sold out soon</span>
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&auto=format&fit=crop&q=80" alt="T-shirt bianca essenziale">
+        </div>
+        <div class="product-info"><h3>Requiem Tee</h3><span class="price">€ 95</span></div>
+      </div>
+      <div class="product reveal">
+        <div class="product-img">
+          <span class="product-sticker">New</span>
+          <img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=600&auto=format&fit=crop&q=80" alt="T-shirt nera con grafica scheletro">
+        </div>
+        <div class="product-info"><h3>Gutter Skull Tee</h3><span class="price">€ 85</span></div>
+      </div>
+      <div class="product reveal">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&auto=format&fit=crop&q=80" alt="T-shirt nera con stampa Yahweh Yireh">
+        </div>
+        <div class="product-info"><h3>Yahweh Tee</h3><span class="price">€ 95</span></div>
+      </div>
+      <div class="product reveal">
+        <div class="product-img">
+          <span class="product-sticker">Limited</span>
+          <img src="https://images.pexels.com/photos/18930893/pexels-photo-18930893.jpeg?auto=compress&cs=tinysrgb&h=750&fit=crop&w=600" alt="T-shirt nera con grafica distintiva">
+        </div>
+        <div class="product-info"><h3>Saints Tee</h3><span class="price">€ 65</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto" id="manifesto">
+  <div class="section-inner manifesto-grid">
+    <div class="manifesto-media reveal">
+      <img src="https://images.unsplash.com/photo-1547447134-cd3f5c716030?w=800&auto=format&fit=crop&q=80" alt="Skatepark al tramonto">
+    </div>
+    <div class="manifesto-text reveal">
+      <span class="stamp">Il manifesto</span>
+      <h2>Made where the wheels hit the ground.</h2>
+      <p class="manifesto-quote">"Non vendiamo vestiti. Vendiamo le cicatrici del cemento."</p>
+      <p>Deadstock Saints nasce nei parcheggi vuoti e nei parchi skate dimenticati, tra flash da usa e getta e vecchie polaroid. Ogni capo è cucito a mano, distressed come i jeans che ti sei strappato cadendo dallo skate a quattordici anni.</p>
+      <p>Niente collezioni infinite. Solo drop limitati, per chi c'era già prima che diventasse un trend.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lookbook" id="lookbook">
+  <div class="section-inner">
+    <div class="tag-row reveal">
+      <span class="stamp">Lookbook · 2000s archive</span>
+      <div class="rule"></div>
+    </div>
+    <h2 style="color:var(--paper); font-size:clamp(2.2rem,5vw,3.4rem); margin-bottom:2rem;" class="reveal">Scanned from disposable cameras.</h2>
+    <div class="look-grid reveal">
+      <div class="l-item l1"><img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?w=800&auto=format&fit=crop&q=80" alt="Gruppo di amici teen anni 2000"></div>
+      <div class="l-item l2"><img src="https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=800&auto=format&fit=crop&q=80" alt="Skater per strada"></div>
+      <div class="l-item l3"><img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=600&auto=format&fit=crop&q=80" alt="Ruote skateboard dettaglio"></div>
+      <div class="l-item l4"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600&auto=format&fit=crop&q=80" alt="Streetwear teen fashion"></div>
+      <div class="l-item l5"><img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=600&auto=format&fit=crop&q=80" alt="Skater salto rampa"></div>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <div class="section-inner reveal">
+    <h2>Join the flock.</h2>
+    <p>Accesso anticipato ai drop, prezzi da insider, zero spam. Solo quando c'è qualcosa che vale.</p>
+    <form class="join-form" onsubmit="event.preventDefault(); this.querySelector('.btn-fill').textContent='Iscritto ✓';">
+      <input type="email" placeholder="La tua email" required>
+      <button type="submit" class="btn btn-fill">Iscriviti</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="#top" class="logo">Deadstock Saints</a>
+      <p>Streetwear indipendente disegnato per chi vive tra skatepark, cemento e notti troppo lunghe. Nessun santo, nessuna regola.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#drop">Ultimo drop</a>
+      <a href="#drop">Accessori</a>
+      <a href="#drop">Archivio</a>
+    </div>
+    <div class="footer-col">
+      <h4>Brand</h4>
+      <a href="#manifesto">Manifesto</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#join">Community</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Deadstock Saints™ — Tutti i diritti riservati</span>
+    <span>Designed on concrete</span>
+  </div>
+</footer>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const introDelay = reduceMotion ? 0 : 2100;
+  setTimeout(() => {
+    document.body.classList.remove('intro-lock');
+    const intro = document.getElementById('intro');
+    if (intro) intro.style.display = 'none';
+  }, introDelay);
+
+  const revealEls = document.querySelectorAll('.reveal:not(.in)');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
